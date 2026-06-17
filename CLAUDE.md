@@ -4,7 +4,7 @@ Instruções permanentes para o assistente neste projeto.
 
 ## Stack e convenções
 
-- **Framework:** Next.js 15 com App Router. Sempre usar Server Components por padrão; Client Components (`"use client"`) apenas quando necessário (interatividade, hooks de estado/efeito).
+- **Framework:** Next.js **16** com App Router. ⚠️ APIs podem diferir do treinamento — verificar `node_modules/next/dist/docs/` antes de escrever código novo (ver `AGENTS.md`). Sempre usar Server Components por padrão; Client Components (`"use client"`) apenas quando necessário (interatividade, hooks de estado/efeito).
 - **Estilo:** Tailwind CSS. Sem CSS modules ou styled-components.
 - **Auth + DB + Storage:** Supabase. Usar `@supabase/ssr` para integração com Next.js (não o pacote `@supabase/auth-helpers-nextjs`, que é legado).
 - **Tipagem:** TypeScript estrito. Sempre tipar props, retornos de função e dados do banco.
