@@ -25,11 +25,12 @@ lib/
   supabase/
     client.ts     # createBrowserClient
     server.ts     # createServerClient
-    middleware.ts # helper para middleware
   utils.ts        # utilitários gerais
 supabase/
   migrations/     # SQL versionado
 ```
+
+> **Next.js 16:** o arquivo de proxy/middleware chama-se `proxy.ts` (não `middleware.ts`, que foi depreciado).
 
 ## Regras de segurança
 
