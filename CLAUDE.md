@@ -5,9 +5,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Comandos
 
 ```bash
-npm run dev      # servidor de desenvolvimento em localhost:3000
-npm run build    # build de produção (TypeScript + lint incluídos)
-npm run lint     # ESLint (Next.js flat config)
+npm run dev            # servidor de desenvolvimento em localhost:3000
+npm run build          # build de produção (TypeScript + lint incluídos)
+npm run lint           # ESLint (Next.js flat config)
+npm run storybook      # Storybook em localhost:6006
+npm run build-storybook # build estático do Storybook
 ```
 
 Não há testes automatizados configurados.
@@ -92,6 +94,8 @@ Nunca misture os escopos numa mesma operação.
 | `/deploy` | devops | Deploy no Vercel |
 | `/devops` | devops | Qualquer tarefa de infra avulsa |
 | `/review` | review | Code review do diff atual |
+| `/sb-story` | storybook-expert | Cria stories CSF3 para um componente |
+| `/sb-audit` | storybook-expert | Audita cobertura de stories |
 
 ### Memória persistente dos agentes
 
