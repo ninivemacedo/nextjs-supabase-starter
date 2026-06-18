@@ -4,28 +4,24 @@ $ARGUMENTS
 
 ## Passos
 
-1. **Verifique se o Supabase MCP está disponível** na sessão atual (procure por ferramentas `mcp__claude_ai_Supabase__*`).
+Spawne o agente DevOps (`.claude/agents/devops.md`) para executar a geração de tipos.
 
-2. **Se o MCP estiver disponível:**
-   - Use `mcp__claude_ai_Supabase__list_projects` para identificar o projeto correto (panqueca_os)
-   - Use `mcp__claude_ai_Supabase__generate_typescript_types` para obter os tipos
-   - Salve o resultado em `types/database.ts`
+O agente vai:
 
-3. **Se o MCP não estiver disponível**, oriente a usuária a rodar via CLI:
-   ```bash
-   npx supabase gen types typescript --project-id SEU_PROJECT_ID > types/database.ts
-   ```
-   O `project-id` está na URL do Supabase Dashboard (formato: `abcdefghijklmnop`).
+1. Verificar se o Supabase MCP está disponível (`mcp__claude_ai_Supabase__generate_typescript_types`)
+2. Se disponível: usar o MCP para gerar os tipos do projeto
+3. Criar o diretório `types/` se não existir
+4. Salvar em `types/database.ts`
 
-4. **Crie o diretório** `types/` se não existir.
+Se o MCP não estiver disponível, orientar a rodar via CLI:
+```bash
+npx supabase gen types typescript --project-id SEU_PROJECT_ID > types/database.ts
+```
 
-5. **Após gerar**, informe:
-   - Caminho do arquivo gerado
-   - Como usar os tipos no código:
-     ```typescript
-     import type { Database } from "@/types/database";
-     type Post = Database["public"]["Tables"]["posts"]["Row"];
-     ```
-   - Lembre de regerar sempre que uma migration for aplicada
+Após gerar, mostrar como usar:
+```typescript
+import type { Database } from "@/types/database";
+type MinhaTabela = Database["public"]["Tables"]["nome_tabela"]["Row"];
+```
 
-6. Se o banco ainda não tiver tabelas customizadas (só as de auth do Supabase), avise que os tipos gerados serão mínimos e que o ideal é rodar novamente após criar as primeiras tabelas.
+Lembrar de regerar sempre que uma nova migration for aplicada.

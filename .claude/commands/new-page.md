@@ -1,22 +1,17 @@
-Crie uma nova página Next.js 16 neste projeto seguindo os padrões estabelecidos.
+Crie uma nova página Next.js 16 seguindo os padrões do agente frontend (`.claude/agents/frontend.md`).
 
-Argumento recebido (pode ser o caminho da rota, ex: `dashboard/settings` ou `pricing`): $ARGUMENTS
+Rota: $ARGUMENTS
 
 ## Passos
 
-1. **Determine o tipo de página** com base no caminho ou no argumento:
-   - Caminhos dentro de `dashboard/` → página protegida (grupo `(dashboard)`)
-   - Caminhos `login`, `register` → página de auth (grupo `(auth)`)
-   - Outros → página pública na raiz de `app/`
+1. **Determine o tipo** com base no caminho:
+   - Caminhos `dashboard/` → protegida (grupo `(dashboard)`) → Server Component com auth guard
+   - Caminhos `login`, `register` → auth (grupo `(auth)`) → Client Component
+   - Outros → pública na raiz de `app/` → Server Component
 
-2. **Crie o arquivo** no local correto:
-   - Protegida: `app/(dashboard)/[caminho]/page.tsx`
-   - Auth: `app/(auth)/[caminho]/page.tsx`
-   - Pública: `app/[caminho]/page.tsx`
+2. **Crie o arquivo** no local correto e use o template adequado:
 
-3. **Use o template correto**:
-
-**Página protegida (Server Component):**
+**Protegida — `app/(dashboard)/[caminho]/page.tsx`:**
 ```tsx
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
@@ -24,7 +19,6 @@ import { redirect } from "next/navigation";
 export default async function NomePage() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-
   if (!user) redirect("/login");
 
   return (
@@ -35,7 +29,7 @@ export default async function NomePage() {
 }
 ```
 
-**Página de auth (Client Component):**
+**Auth — `app/(auth)/[caminho]/page.tsx`:**
 ```tsx
 "use client";
 
@@ -43,28 +37,20 @@ import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 
 export default function NomePage() {
-  // estado e lógica do formulário aqui
-
   return (
     <>
       <h1 className="text-2xl font-semibold text-gray-900 mb-6">Título</h1>
-      {/* formulário */}
     </>
   );
 }
 ```
 
-**Página pública (Server Component):**
+**Pública — `app/[caminho]/page.tsx`:**
 ```tsx
 export default function NomePage() {
-  return (
-    <main>
-      {/* conteúdo */}
-    </main>
-  );
+  return <main>{/* conteúdo */}</main>;
 }
 ```
 
-4. Se o argumento estiver vazio, pergunte à usuária o caminho e o tipo da página antes de criar.
-
-5. Após criar, informe o caminho completo do arquivo criado e a URL de acesso em desenvolvimento (ex: `http://localhost:3000/dashboard/settings`).
+3. Se o argumento estiver vazio, pergunte o caminho e o tipo antes de criar.
+4. Após criar, informe o caminho do arquivo e a URL: `http://localhost:3000/[rota]`

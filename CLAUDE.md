@@ -66,22 +66,38 @@ proxy.ts            # proteção de rotas + refresh de sessão
 
 ## Orquestração de agentes
 
-Este projeto tem dois papéis distintos. Identifique o tipo de tarefa e adote o papel correto automaticamente — sem precisar que a usuária chame um comando manualmente.
+Este projeto tem três agentes especializados em `.claude/agents/`. Identifique a tarefa e spawne o agente correto via `Agent` tool — sem precisar que a usuária chame manualmente.
 
-**Adote o papel DevOps** (instrução em `.claude/commands/devops.md`) quando a tarefa envolver:
-- Aplicar migrations no Supabase
-- Gerenciar branches de preview
-- Deploy ou rollback no Vercel
-- Ler logs ou rodar advisors de saúde
-- Gerenciar variáveis de ambiente
-- Qualquer operação direta em produção
+| Agente | Arquivo | Quando usar |
+|---|---|---|
+| `devops` | `.claude/agents/devops.md` | Infraestrutura: migrations, deploys, logs, branches, env vars |
+| `frontend` | `.claude/agents/frontend.md` | UI: páginas, componentes, layouts, auth guards |
+| `review` | `.claude/agents/review.md` | Code review do diff antes de commitar |
 
-**Use os commands de scaffolding** quando a tarefa envolver criar código novo:
-- `/new-page`, `/new-component`, `/new-feature`, `/new-migration`, `/gen-types`
+**Regra de ouro para tarefas mistas** (ex: "cria a feature e aplica no banco"):
+1. Agente `frontend` cria os arquivos de código + migration SQL
+2. Agente `devops` aplica a migration no Supabase
+Nunca misture os escopos numa mesma operação.
 
-**Regra de ouro:** se uma tarefa misturar os dois (ex: "cria a migration e aplica no banco"), divida — primeiro o papel Dev cria o arquivo, depois o papel DevOps aplica. Nunca misture os escopos numa mesma operação.
+### Commands disponíveis
 
-Para tarefas de infraestrutura complexas e demoradas, use o `Agent` tool para spawnar o DevOps como subagente em background.
+| Command | Agente | O que faz |
+|---|---|---|
+| `/new-page` | frontend | Scaffold de página com template correto |
+| `/new-component` | frontend | Componente TypeScript com props tipadas |
+| `/new-migration` | frontend | Arquivo SQL com RLS template |
+| `/new-feature` | frontend + devops | Scaffold completo: página + action + migration |
+| `/auth-guard` | frontend | Adiciona proteção de auth a uma rota |
+| `/gen-types` | devops | Gera `types/database.ts` do schema Supabase |
+| `/deploy` | devops | Deploy no Vercel |
+| `/devops` | devops | Qualquer tarefa de infra avulsa |
+| `/review` | review | Code review do diff atual |
+
+### Memória persistente dos agentes
+
+Os agentes registram aprendizados em `.claude/agent-memory/`:
+- `devops/MEMORY.md` — padrões de infra, migrações aplicadas, incidentes
+- `frontend/MEMORY.md` — componentes existentes, domínios mapeados
 
 ## Regras de segurança
 

@@ -1,64 +1,52 @@
-Crie uma nova migration SQL para o Supabase neste projeto.
+Crie uma nova migration SQL para o Supabase seguindo os padrões do projeto.
 
-Argumento recebido (descrição da migration, ex: `create_posts_table` ou `add_avatar_to_users`): $ARGUMENTS
+Descrição: $ARGUMENTS
 
-## Passos
+## Passos (papel: Frontend cria o arquivo, DevOps aplica)
 
-1. **Gere o timestamp** no formato `YYYYMMDDHHMMSS` usando a data/hora atual (UTC).
+1. **Gere o timestamp** no formato `YYYYMMDDHHMMSS` com a data/hora atual (UTC)
+2. **Crie o diretório** `supabase/migrations/` se não existir
+3. **Crie o arquivo** `supabase/migrations/{timestamp}_{descricao_em_snake_case}.sql`
 
-2. **Determine o nome do arquivo**: `{timestamp}_{descricao}.sql`
-   - A descrição vem do argumento em snake_case
-   - Se o argumento estiver vazio, pergunte o que a migration vai fazer antes de continuar
+### Template — criar tabela
 
-3. **Crie o diretório** `supabase/migrations/` se não existir.
-
-4. **Crie o arquivo** `supabase/migrations/{timestamp}_{descricao}.sql`
-
-5. **Use o template apropriado** com base na descrição:
-
-**Criar tabela (padrão quando a descrição começa com `create_`):**
 ```sql
--- Habilita extensão se necessário (remover se não precisar)
--- create extension if not exists "uuid-ossp";
-
 create table if not exists public.nome_tabela (
   id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
   -- adicione colunas aqui
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
 
--- Row Level Security
+-- Row Level Security (obrigatório em todas as tabelas)
 alter table public.nome_tabela enable row level security;
 
--- Políticas (ajuste conforme a lógica de negócio)
-create policy "Usuários autenticados podem ver seus próprios registros"
-  on public.nome_tabela
-  for select
-  to authenticated
+create policy "Usuários veem seus próprios registros"
+  on public.nome_tabela for select to authenticated
   using (auth.uid() = user_id);
 
-create policy "Usuários autenticados podem criar registros"
-  on public.nome_tabela
-  for insert
-  to authenticated
+create policy "Usuários criam seus próprios registros"
+  on public.nome_tabela for insert to authenticated
   with check (auth.uid() = user_id);
+
+create policy "Usuários atualizam seus próprios registros"
+  on public.nome_tabela for update to authenticated
+  using (auth.uid() = user_id);
+
+create policy "Usuários deletam seus próprios registros"
+  on public.nome_tabela for delete to authenticated
+  using (auth.uid() = user_id);
 ```
 
-**Alterar tabela (quando a descrição começa com `add_` ou `alter_`):**
+### Template — alterar tabela
+
 ```sql
 alter table public.nome_tabela
   add column if not exists nome_coluna tipo;
 ```
 
-**Drop / rename (outras operações):**
-```sql
--- Escreva a operação específica aqui
-```
+4. Adapte o template ao que foi pedido — sem placeholders genéricos
+5. Após criar o arquivo, avise: **"Migration criada. Para aplicar no banco, use `/devops aplica a migration [nome-do-arquivo]`"**
 
-6. Adapte o template ao que foi pedido no argumento — não deixe placeholders genéricos sem ajustar.
-
-7. Após criar, informe:
-   - Caminho do arquivo criado
-   - Como aplicar: via Supabase Dashboard (SQL Editor) ou `npx supabase db push` (se o CLI estiver configurado)
-   - Lembre que RLS deve estar habilitado em todas as tabelas novas
+Se a descrição estiver vazia, pergunte o que a migration vai fazer antes de continuar.
