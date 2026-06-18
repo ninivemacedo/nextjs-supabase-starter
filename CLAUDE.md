@@ -2,6 +2,12 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Leitura obrigatória ao iniciar qualquer conversa
+
+1. **`TASKS.md`** — estado atual do projeto: o que foi feito, o que está em progresso, próximo passo. É a fonte de verdade.
+2. **`docs/WORKFLOW-PLANNING.md`** — workflow completo com diagramas: como este projeto é desenvolvido do briefing ao deploy.
+3. **`docs/BACKLOG.md`** — se existir: stories e tasks detalhadas do produto em construção.
+
 ## Comandos
 
 ```bash
@@ -70,20 +76,68 @@ proxy.ts            # proteção de rotas + refresh de sessão
 
 ## Orquestração de agentes
 
-Este projeto tem três agentes especializados em `.claude/agents/`. Identifique a tarefa e spawne o agente correto via `Agent` tool — sem precisar que a usuária chame manualmente.
+Este projeto tem agentes especializados em `.claude/agents/`. Identifique a tarefa e spawne o agente correto via `Agent` tool — sem precisar que a usuária chame manualmente.
 
-| Agente | Arquivo | Quando usar |
-|---|---|---|
-| `devops` | `.claude/agents/devops.md` | Infraestrutura: migrations, deploys, logs, branches, env vars |
-| `frontend` | `.claude/agents/frontend.md` | UI: páginas, componentes, layouts, auth guards |
-| `review` | `.claude/agents/review.md` | Code review do diff antes de commitar |
+### Agentes disponíveis
+
+| Agente | Quando usar |
+|---|---|
+| `devops` | Infraestrutura: migrations, deploys, logs, branches, env vars |
+| `frontend` | UI: páginas, componentes, layouts, auth guards |
+| `review` | Code review do diff antes de commitar |
+| `storybook-expert` | Stories, documentação, testes e acessibilidade no Storybook |
+| `briefing` | Discovery: entrevista guiada para transformar ideia em briefing estruturado |
+| `pm` | Product Manager: gera PRD a partir do briefing |
+| `sm` | Scrum Master: decompõe PRD em stories, organiza sprints |
+| `qa` | Quality Assurance: testes, acessibilidade, performance, segurança |
+| `designops` | Design System: instala componentes shadcn, gerencia tokens, audita compliance |
 
 **Regra de ouro para tarefas mistas** (ex: "cria a feature e aplica no banco"):
 1. Agente `frontend` cria os arquivos de código + migration SQL
 2. Agente `devops` aplica a migration no Supabase
 Nunca misture os escopos numa mesma operação.
 
-### Commands disponíveis
+### Skills disponíveis (`.claude/skills/`)
+
+Skills são invocadas diretamente pelo usuário ou pelo CS. Cada uma delega para o agente correto.
+
+**Planejamento (pipeline: briefing → prd → backlog → sprint)**
+
+| Skill | Agente | O que faz |
+|---|---|---|
+| `/briefing` | briefing | Entrevista guiada de discovery → `docs/BRIEFING.md` |
+| `/prd` | pm | Gera PRD a partir do briefing → `docs/PRD.md` |
+| `/prd-epic <nome>` | pm | Adiciona ou detalha um épico no PRD |
+| `/prd-review` | pm | Revisa PRD existente com scorecard |
+| `/backlog` | sm | Decompõe PRD em stories e tasks → `docs/BACKLOG.md` |
+| `/sprint` | sm | Planeja ou reorganiza sprints |
+| `/refine` | sm | Refina stories (divide, re-estima, atualiza AC) |
+| `/progress` | sm | Rastreia progresso das stories e sprints |
+| `/status` | Explore | Estado atual do projeto (git, planejamento, saúde) |
+| `/sm` | sm | Qualquer tarefa de Scrum Master avulsa |
+
+**Design System**
+
+| Skill | Agente | O que faz |
+|---|---|---|
+| `/ds-foundations` | — | Referência de tokens, tipografia, cores (ref. estática) |
+| `/ds-components` | — | Catálogo de componentes shadcn instalados (ref. estática) |
+| `/ds-manage <ação>` | designops | Instala componentes, atualiza tokens, audita compliance |
+| `/designops` | designops | Qualquer tarefa de Design System avulsa |
+
+**Qualidade**
+
+| Skill | Agente | O que faz |
+|---|---|---|
+| `/qa-audit` | qa | Auditoria completa (testes + a11y + perf + segurança) |
+| `/qa-security` | qa | Auditoria de segurança em 6 áreas |
+| `/qa-a11y` | qa | Acessibilidade WCAG 2.1 AA (app) |
+| `/qa-perf` | qa | Performance / Core Web Vitals |
+| `/qa-test` | qa | Executa testes e verifica cobertura |
+| `/qa-gate` | qa | Valida artefatos de planejamento (briefing/PRD/backlog) |
+| `/qa` | qa | Qualquer tarefa de QA avulsa |
+
+**Frontend & infra (commands em `.claude/commands/`)**
 
 | Command | Agente | O que faz |
 |---|---|---|
@@ -96,14 +150,29 @@ Nunca misture os escopos numa mesma operação.
 | `/deploy` | devops | Deploy no Vercel |
 | `/devops` | devops | Qualquer tarefa de infra avulsa |
 | `/review` | review | Code review do diff atual |
+| `/db-migration` | devops | Cria e aplica migration no Supabase |
+
+**Storybook**
+
+| Skill/Command | Agente | O que faz |
+|---|---|---|
 | `/sb-story` | storybook-expert | Cria stories CSF3 para um componente |
 | `/sb-audit` | storybook-expert | Audita cobertura de stories |
+| `/sb-docs` | storybook-expert | Cria documentação MDX no Storybook |
+| `/sb-a11y` | storybook-expert | Audita acessibilidade no Storybook |
+| `/sb-test` | storybook-expert | Adiciona interaction tests com play functions |
 
 ### Memória persistente dos agentes
 
 Os agentes registram aprendizados em `.claude/agent-memory/`:
 - `devops/MEMORY.md` — padrões de infra, migrações aplicadas, incidentes
 - `frontend/MEMORY.md` — componentes existentes, domínios mapeados
+- `storybook-expert/MEMORY.md` — padrões de stories
+- `briefing/MEMORY.md` — padrões de discovery
+- `pm/MEMORY.md` — padrões de PRD
+- `sm/MEMORY.md` — padrões de decomposição
+- `qa/MEMORY.md` — findings de segurança, baselines de performance
+- `designops/MEMORY.md` — componentes instalados, decisões de tokens
 
 ## Regras de segurança
 
