@@ -6,7 +6,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 1. **`TASKS.md`** — estado atual do projeto: o que foi feito, o que está em progresso, próximo passo. É a fonte de verdade.
 2. **`docs/WORKFLOW-PLANNING.md`** — workflow completo com diagramas: como este projeto é desenvolvido do briefing ao deploy.
-3. **`docs/BACKLOG.md`** — se existir: stories e tasks detalhadas do produto em construção.
+3. **`docs/STACK.md`** — mapa de todos os arquivos, dependências e decisões arquiteturais. Ler para entender o que existe e por quê.
+4. **`docs/DESIGN-SYSTEM.md`** — como o DS funciona: governança (DesignOps + Storybook Expert) vs uso (Frontend Agent).
+5. **`docs/BACKLOG.md`** — se existir: stories e tasks detalhadas do produto em construção.
 
 ## Comandos
 

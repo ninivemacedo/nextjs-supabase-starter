@@ -80,6 +80,7 @@
 - [x] Storybook 8.x instalado e configurado para Next.js App Router + Tailwind v4
 - [x] Agente `storybook-expert` configurado em `.claude/agents/`
 - [x] Skills `/sb-story`, `/sb-audit`, `/sb-docs`, `/sb-a11y`, `/sb-test` disponíveis
+- [x] **55 stories criadas** para todos os componentes ui/ (Blocos 1–5 completos)
 
 ---
 
@@ -146,3 +147,5 @@
 | 2026-06-18 | Tokens em oklch (não hex) | Padrão do shadcn/ui — melhor suporte a P3 e dark mode |
 | 2026-06-18 | Dark mode via classe `.dark` | Controle via JS/estado, não via media query |
 | 2026-06-18 | 9 agentes + 25 skills importados do Vanguarda | Pipeline completo de planejamento + QA + DS governance |
+| 2026-06-18 | `docs/STACK.md` criado | Mapa de arquivos, dependências e decisões arquiteturais |
+| 2026-06-18 | `docs/DESIGN-SYSTEM.md` criado | Separação de governança (DesignOps + SB Expert) vs uso (Frontend) |
