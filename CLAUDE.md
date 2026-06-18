@@ -10,6 +10,8 @@ npm run build          # build de produção (TypeScript + lint incluídos)
 npm run lint           # ESLint (Next.js flat config)
 npm run storybook      # Storybook em localhost:6006
 npm run build-storybook # build estático do Storybook
+npm run format         # formata todos os arquivos com Prettier
+npm run format:check   # verifica formatação sem alterar
 ```
 
 Não há testes automatizados configurados.
